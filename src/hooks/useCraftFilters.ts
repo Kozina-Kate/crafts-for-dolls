@@ -2,6 +2,8 @@ import { useState } from 'react';
 import type { Craft } from '../types/content';
 import { useDebouncedValue } from './useDebouncedValue';
 
+export type CraftFilters = ReturnType<typeof useCraftFilters>;
+
 export function useCraftFilters(crafts: Craft[]) {
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState('');

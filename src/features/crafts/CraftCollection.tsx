@@ -1,11 +1,13 @@
 import { useId } from 'react';
-import { useCraftFilters } from '../../hooks/useCraftFilters';
-import { usePlansStore } from '../../store/usePlansStore';
+import type { CraftFilters } from '../../hooks/useCraftFilters';
 import { categories, type Craft } from '../../types/content';
 
 interface Props {
   title: string;
   crafts: Craft[];
+  filters: CraftFilters;
+  savedIds: string[];
+  onToggle: (id: string) => void;
   onOpen: (craft: Craft) => void;
   emptyMessage: string;
 }
@@ -13,13 +15,13 @@ interface Props {
 export function CraftCollection({
   title,
   crafts,
+  filters,
+  savedIds,
+  onToggle,
   onOpen,
   emptyMessage,
 }: Props) {
-  const filters = useCraftFilters(crafts);
   const id = useId();
-  const savedIds = usePlansStore((state) => state.craftIds);
-  const toggle = usePlansStore((state) => state.toggle);
   const tags = [...new Set(crafts.flatMap((craft) => craft.tags))].sort();
   return (
     <section aria-labelledby={`${id}-title`}>
@@ -98,7 +100,7 @@ export function CraftCollection({
                     <button
                       className="quiet"
                       aria-pressed={saved}
-                      onClick={() => toggle(craft.id)}
+                      onClick={() => onToggle(craft.id)}
                     >
                       {saved ? 'Убрать из подборки' : 'Буду делать'}
                     </button>
