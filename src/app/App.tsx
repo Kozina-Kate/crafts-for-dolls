@@ -28,7 +28,7 @@ export function App() {
           href="#content"
           onClick={() => setSection('Мастер-классы')}
         >
-          Crafts for Dolls<span>Личная мастерская</span>
+          Нора куклохоббита<span>Личная мастерская</span>
         </a>
         <nav aria-label="Разделы сайта">
           {sections.map((name) => (
@@ -73,7 +73,7 @@ export function App() {
         </div>
       </main>
       <footer>
-        Crafts for Dolls · Личный проект о кукольном рукоделии.
+        Нора куклохоббита · Личный проект о кукольном рукоделии.
         <p>Подборка «Буду делать» хранится только в этом браузере.</p>
       </footer>
       <CraftDialog
