@@ -1,12 +1,4 @@
 import '@testing-library/jest-dom';
+import { TextDecoder, TextEncoder } from 'node:util';
 
-Object.defineProperty(HTMLDialogElement.prototype, 'showModal', {
-  value: function (this: HTMLDialogElement) {
-    this.open = true;
-  },
-});
-Object.defineProperty(HTMLDialogElement.prototype, 'close', {
-  value: function (this: HTMLDialogElement) {
-    this.open = false;
-  },
-});
+Object.assign(globalThis, { TextDecoder, TextEncoder });

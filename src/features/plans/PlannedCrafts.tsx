@@ -1,10 +1,9 @@
 import { crafts } from '../../data/crafts';
 import { useCraftFilters } from '../../hooks/useCraftFilters';
 import { usePlansStore } from '../../store/usePlansStore';
-import type { Craft } from '../../types/content';
 import { CraftCollection } from '../crafts/CraftCollection';
 
-export function PlannedCrafts({ onOpen }: { onOpen: (craft: Craft) => void }) {
+export function PlannedCrafts() {
   const ids = usePlansStore((state) => state.craftIds);
   const toggle = usePlansStore((state) => state.toggle);
   const plannedCrafts = crafts.filter((craft) => ids.includes(craft.id));
@@ -16,7 +15,6 @@ export function PlannedCrafts({ onOpen }: { onOpen: (craft: Craft) => void }) {
       filters={filters}
       savedIds={ids}
       onToggle={toggle}
-      onOpen={onOpen}
       emptyMessage="Подборка пока пуста. Сохраните интересные мастер-классы из каталога."
     />
   );

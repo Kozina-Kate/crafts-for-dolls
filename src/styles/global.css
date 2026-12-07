@@ -70,13 +70,13 @@ nav {
   flex-wrap: wrap;
   gap: 0.5rem;
 }
-nav button {
+nav a {
   border-color: transparent;
   background: transparent;
   color: #23392f;
 }
-nav button[aria-current],
-nav button:hover {
+nav a.selected-section,
+nav a:hover {
   background: #e1ece4;
   color: #23392f;
 }
@@ -234,17 +234,6 @@ select {
   border-radius: 0.75rem;
   text-align: center;
 }
-dialog {
-  max-width: min(640px, calc(100% - 2rem));
-  max-height: 85vh;
-  padding: 2rem;
-  border: 1px solid #8a9e90;
-  border-radius: 0.75rem;
-  color: #23392f;
-}
-dialog::backdrop {
-  background: #15291fb3;
-}
 .notice {
   background: #f8eedf;
   padding: 1rem;
@@ -299,7 +288,7 @@ footer {
   .intro {
     padding-top: 2rem;
   }
-  nav button {
+  nav a {
     padding: 0.5rem;
   }
   .section-heading {
