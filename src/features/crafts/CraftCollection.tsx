@@ -1,4 +1,5 @@
 import { useId } from 'react';
+import { Link } from 'react-router';
 import type { CraftFilters } from '../../hooks/useCraftFilters';
 import { categories, type Craft } from '../../types/content';
 
@@ -8,7 +9,6 @@ interface Props {
   filters: CraftFilters;
   savedIds: string[];
   onToggle: (id: string) => void;
-  onOpen: (craft: Craft) => void;
   emptyMessage: string;
 }
 
@@ -18,7 +18,6 @@ export function CraftCollection({
   filters,
   savedIds,
   onToggle,
-  onOpen,
   emptyMessage,
 }: Props) {
   const id = useId();
@@ -96,7 +95,13 @@ export function CraftCollection({
                     ))}
                   </ul>
                   <div className="card-actions">
-                    <button onClick={() => onOpen(craft)}>Подробнее</button>
+                    <Link
+                      className="button-link"
+                      to={`/crafts/${craft.id}`}
+                      aria-label={`Подробнее: ${craft.title}`}
+                    >
+                      Подробнее
+                    </Link>
                     <button
                       className="quiet"
                       aria-pressed={saved}

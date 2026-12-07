@@ -9,6 +9,8 @@ module.exports = {
           ? 'ts'
           : 'jsx',
       format: 'cjs',
+      // Jest executes CJS; preserve async lazy semantics without native ESM VM flags.
+      supported: { 'dynamic-import': false },
       target: 'node22',
       jsx: 'automatic',
       sourcemap: 'inline',

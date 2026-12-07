@@ -1,5 +1,6 @@
 import { render, screen, within, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { MemoryRouter } from 'react-router';
 import { usePlansStore } from '../../store/usePlansStore';
 import { PlannedCrafts } from '../plans/PlannedCrafts';
 import { CraftCatalog } from './CraftCatalog';
@@ -11,10 +12,10 @@ beforeEach(() => {
 
 function renderSections() {
   render(
-    <>
-      <CraftCatalog onOpen={() => {}} />
-      <PlannedCrafts onOpen={() => {}} />
-    </>,
+    <MemoryRouter>
+      <CraftCatalog />
+      <PlannedCrafts />
+    </MemoryRouter>,
   );
   return {
     catalog: within(screen.getByRole('region', { name: 'Мастер-классы' })),
